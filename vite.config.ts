@@ -1,8 +1,25 @@
-import { reactRouter } from "@react-router/dev/vite";
+import path from "path";
+import { defineConfig, loadEnv } from "vite";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "vite";
-import tsconfigPaths from "vite-tsconfig-paths";
 
-export default defineConfig({
-  plugins: [tailwindcss(), reactRouter(), tsconfigPaths()],
+// https://vite.dev/config/
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), "");
+
+  return {
+    plugins: [tailwindcss()],
+    resolve: {
+      alias: {
+        "@": path.resolve(__dirname, "./src"),
+      },
+    },
+    server: {
+      port: parseInt(env.VITE_APP_SERVER_PORT || "5005"),
+      host: env.VITE_APP_SERVER_HOST || "localhost",
+    },
+    preview: {
+      port: parseInt(env.VITE_APP_PREVIEW_PORT || "5006"),
+      host: env.VITE_APP_PREVIEW_HOST || "localhost",
+    },
+  };
 });
